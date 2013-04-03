@@ -50,9 +50,7 @@ Out[10]: <module 'matplotlib.pyplot' from '/Library/Python/2.7/site-packages/mat
 ```
 [img here]
 
-The chain seems to be roughly converged.
-
-Let's check the topics
+The chain seems to be roughly converged. Now we can examine the text in various ways....
 
 
 
