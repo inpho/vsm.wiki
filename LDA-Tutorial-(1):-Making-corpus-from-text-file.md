@@ -8,7 +8,7 @@ In [2]: c = toy_corpus('nietzsche.txt',is_filename=True)
 Stop list is empty.
 ```
 
-Now corpus file is created, as we can see by
+Now the corpus is created, as we can see by
 ```
 In [3]: c
 Out[3]: <vsm.corpus.Corpus at 0x10867bcd0>
