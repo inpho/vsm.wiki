@@ -26,7 +26,7 @@ Next, we create an LDA model with this corpus. Import an LDA as
 In [5]: from vsm.model.ldagibbs import LDAGibbs as LDA
 ```
 
-In creating an LDA model, we must specify how many topics it should contain. Here we fix the topic number to 10.
+In creating an LDA model, we must specify (1) context type that LDA regard as one document and (2) the number of topics in the model. Here we fix the topic number to 10.
 ```
 In [6]: m = LDA(c, context_type='document', K=10)
 ```
