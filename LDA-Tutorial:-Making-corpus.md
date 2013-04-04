@@ -58,3 +58,16 @@ In [10]: m2 = LDA.load('descartes.npz')
 Loading LDA-Gibbs data from descartes.npz
 ```
 
+Analyzing an LDA model also requires the corresponding corpus. So it is recommended to save the corpus as well
+```
+In [11]: c.save('descartes_corpus')
+Saving corpus as descartes_corpus
+```
+To load a corpus, we use Corpus object:
+```
+In [12]: from vsm.util.corpustools import Corpus
+
+In [13]: c2 = Corpus.load('descartes_corpus.npz')
+Loading corpus from descartes_corpus.npz
+```
+
