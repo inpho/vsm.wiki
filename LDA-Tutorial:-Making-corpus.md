@@ -58,24 +58,3 @@ In [10]: m2 = LDA.load('descartes.npz')
 Loading LDA-Gibbs data from descartes.npz
 ```
 
-
-
-***
-
-
-Now, let's check the result of our LDA analysis. To do this, we create a viewer object
-```
-In [8]: from vsm.viewer.ldagibbsviewer import LDAGibbsViewer as LDAViewer
-
-In [9]: v = LDAViewer(c, m)
-```
-
-First, let's plot the log probabilities (not available on remote ipython session).  
-```
-In [10]: v.logp_plot()
-Out[10]: <module 'matplotlib.pyplot' from '/Library/Python/2.7/site-packages/matplotlib-1.3.x-py2.7-macosx-10.8-intel.egg/matplotlib/pyplot.pyc'>
-```
-[img here]
-
-The chain seems to be roughly converged. Now we can examine the text in various ways....
-
