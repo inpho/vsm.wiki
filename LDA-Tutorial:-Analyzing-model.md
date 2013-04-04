@@ -1,8 +1,15 @@
 In this page we illustrate various ways to analyze an trained LDA model. As an example, we use a sample model made [here](https://github.com/inpho/vsm/wiki/LDA-Tutorial:-Making-corpus).
 
-First, we load a corpus and a trained LDA model.
+First, we load both a corpus and a trained LDA model.
 ```
-In [1]: m = LDA.load('descartes.npz')
+In [1]: from vsm.util.corpustools import Corpus
+
+In [2]: c = Corpus.load('descartes_corpus.npz')
+Loading corpus from descartes_corpus.npz
+
+In [3]: from vsm.model.ldagibbs import LDAGibbs as LDA
+
+In [4]: m = LDA.load('descartes.npz')
 Loading LDA-Gibbs data from descartes.npz
 ```
 
