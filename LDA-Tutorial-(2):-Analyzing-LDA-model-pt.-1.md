@@ -1,4 +1,4 @@
-In this page we illustrate various ways to analyze an trained LDA model. As an example, we use a sample model made [here](https://github.com/inpho/vsm/wiki/LDA-Tutorial:-Making-corpus).
+In this page we illustrate various ways to analyze a trained LDA model. As an example, we use a sample model made [here](https://github.com/inpho/vsm/wiki/LDA-Tutorial:-Making-corpus).
 
 First, we load both a corpus and a trained LDA model.
 ```
@@ -13,11 +13,11 @@ In [4]: m = LDA.load('descartes.npz')
 Loading LDA-Gibbs data from descartes.npz
 ```
 
-To analyze an LDA model, we need to create a viewer object
+To analyze an LDA model, we create a viewer object from the corpus and the model:
 ```
-In [2]: from vsm.viewer.ldagibbsviewer import LDAGibbsViewer as LDAViewer
+In [5]: from vsm.viewer.ldagibbsviewer import LDAGibbsViewer as LDAViewer
 
-In [3]: v = LDAViewer(c, m)
+In [6]: v = LDAViewer(c, m)
 ```
 
 First, let's plot the log probabilities (not available on remote ipython session).  
@@ -27,4 +27,6 @@ Out[10]: <module 'matplotlib.pyplot' from '/Library/Python/2.7/site-packages/mat
 ```
 [img here]
 
-The chain seems to be roughly converged. Now we can examine the text in various ways....
+The chain seems to be roughly converged. 
+
+
