@@ -29,4 +29,29 @@ Out[10]: <module 'matplotlib.pyplot' from '/Library/Python/2.7/site-packages/mat
 
 The chain seems to be roughly converged. 
 
+To see the topics, type
+```
+In [11]: print v.topics()
+
+------------------------------
+    Topics Sorted by Index    
+------------------------------
+           Topic 0            
+------------------------------
+Word                Prob      
+------------------------------
+modes               0.02540   
+motion              0.02461   
+parts               0.02064   
+figure              0.01667   
+bodies              0.01509   
+figures             0.01429   
+things              0.01429   
+consider            0.01429   
+also                0.01350   
+motions             0.01350   
+  ..                   ..
+  ..                   ..
+```
+Or in ip notebook, a simple command `v.topics()` gives a nice html table.
 
