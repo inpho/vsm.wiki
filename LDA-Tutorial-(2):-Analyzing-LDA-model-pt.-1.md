@@ -70,7 +70,7 @@ $ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 Hence the topics related to the general/contemporary physics and the modern philosophy are judged as 'similar' to topic 2.
 
 
-In LDA, each document in the corpus is assigned with a probability distribution over topics, which characterizes the content of the document. Suppose we are interested in the topics related to the SEP article on [Descartes](http://plato.stanford.edu/entries/descartes/). For this we use `doc_topics`:
+In LDA, each document in the corpus is assigned with a probability distribution over topics, which characterizes the content of the document. Suppose we are interested in the topics dealt with in the SEP article on [Descartes](http://plato.stanford.edu/entries/descartes/). For this we use `doc_topics`:
 ```
 $ print v.doc_topics('descartes.txt')
 -----------------------
