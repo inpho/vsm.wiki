@@ -42,48 +42,27 @@ $ print v.topics(k_indices=[2,6,13])
 which lists just three topics, 2, 6 and 13.
 
 
-It seems topic 2 is related to physics. Suppose we are interested in similar topics. To see similarities between topics, we use `sim_top_top`
+It seems topic 2 is related to the modern physics. Suppose we are interested in similar topics. To see similarities between topics, we use `sim_top_top`
 ```
-In [10]: print v.sim_top_top([0])
+$ print v.sim_top_top([2])
 --------------------
-     Topics: 0
+     Topics: 2
 --------------------
 Topic     Cosine
 --------------------
-0         1.00000
-7         0.28439
-3         0.27798
-1         0.21964
-8         0.21172
-6         0.19896
-9         0.19365
-2         0.17880
-4         0.16000
-5         0.15860
+2         1.00000
+89        0.20470
+79        0.20083
+93        0.19487
+21        0.17824
+83        0.16438
+75        0.11835
+36        0.10747
+51        0.09974
+73        0.09409
 ```
-Hence topics 7 and 3 are most related to topic 0. They can be viewed by
+Let's see the top 6 topics from this list:
 ```
-In [15]: print v.topics(k_indices=[7,3], print_len=5)
-------------------------------
-    Topics Sorted by Index
-------------------------------
-           Topic 7
-------------------------------
-Word                Prob
-------------------------------
-may                 0.02967
-things              0.02655
-bodies              0.01874
-god                 0.01718
-although            0.01640
-------------------------------
-           Topic 3
-------------------------------
-Word                Prob
-------------------------------
-substance           0.03839
-extension           0.03165
-body                0.02694
-extended            0.02425
-thing               0.01751
+$ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 ```
+<table><tr><th style="text-align: center; background: #A9D0F5;		fontsize: 14px;" colspan="6"> Topics Sorted by Index </th></tr><tr><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 89</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 79</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 93</th></tr><tr><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th></tr><tr><td>soul</td><td>0.02765</td><td>time</td><td>0.05255</td><td>spacetime</td><td>0.02335</td></tr><tr><td>knowledge</td><td>0.02328</td><td>change</td><td>0.01242</td><td>theory</td><td>0.02024</td></tr><tr><td>human</td><td>0.02231</td><td>infinite</td><td>0.01222</td><td>relativity</td><td>0.01875</td></tr><tr><td>body</td><td>0.02046</td><td>past</td><td>0.01072</td><td>einstein</td><td>0.01849</td></tr><tr><td>natural</td><td>0.01769</td><td>temporal</td><td>0.01028</td><td>field</td><td>0.01608</td></tr><tr><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 21</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 83</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 75</th></tr><tr><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th></tr><tr><td>energy</td><td>0.02049</td><td>descartes</td><td>0.04347</td><td>quantum</td><td>0.04533</td></tr><tr><td>bohr</td><td>0.01941</td><td>god</td><td>0.03003</td><td>state</td><td>0.02110</td></tr><tr><td>principle</td><td>0.01738</td><td>leibniz</td><td>0.03003</td><td>mechanics</td><td>0.01748</td></tr><tr><td>quantum</td><td>0.01710</td><td>spinoza</td><td>0.02542</td><td>theory</td><td>0.01497</td></tr><tr><td>entropy</td><td>0.01343</td><td>substance</td><td>0.01896</td><td>measurement</td><td>0.01369</td></tr></table>
