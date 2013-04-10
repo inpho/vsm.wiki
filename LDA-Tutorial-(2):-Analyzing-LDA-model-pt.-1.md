@@ -68,3 +68,24 @@ $ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 <table><tr><th style="text-align: center; background: #A9D0F5;		fontsize: 14px;" colspan="6"> Topics Sorted by Index </th></tr><tr><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 89</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 79</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 93</th></tr><tr><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th></tr><tr><td>soul</td><td>0.02765</td><td>time</td><td>0.05255</td><td>spacetime</td><td>0.02335</td></tr><tr><td>knowledge</td><td>0.02328</td><td>change</td><td>0.01242</td><td>theory</td><td>0.02024</td></tr><tr><td>human</td><td>0.02231</td><td>infinite</td><td>0.01222</td><td>relativity</td><td>0.01875</td></tr><tr><td>body</td><td>0.02046</td><td>past</td><td>0.01072</td><td>einstein</td><td>0.01849</td></tr><tr><td>natural</td><td>0.01769</td><td>temporal</td><td>0.01028</td><td>field</td><td>0.01608</td></tr><tr><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 21</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 83</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 75</th></tr><tr><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th></tr><tr><td>energy</td><td>0.02049</td><td>descartes</td><td>0.04347</td><td>quantum</td><td>0.04533</td></tr><tr><td>bohr</td><td>0.01941</td><td>god</td><td>0.03003</td><td>state</td><td>0.02110</td></tr><tr><td>principle</td><td>0.01738</td><td>leibniz</td><td>0.03003</td><td>mechanics</td><td>0.01748</td></tr><tr><td>quantum</td><td>0.01710</td><td>spinoza</td><td>0.02542</td><td>theory</td><td>0.01497</td></tr><tr><td>entropy</td><td>0.01343</td><td>substance</td><td>0.01896</td><td>measurement</td><td>0.01369</td></tr></table>
 
 Hence the topics related to the general/contemporary physics and the modern philosophy are judged as 'similar' to topic 2.
+
+
+In LDA, each document in the corpus is assigned with a probability distribution over topics, which characterizes the content of the document. Suppose we are interested in the topics related to the SEP article on (Kant)[http://plato.stanford.edu/entries/kant/]. For this we use `doc_topics`:
+```
+$ print v.doc_topics('kant.txt')
+--------------------
+ Document: kant.txt
+--------------------
+Topic     Prob
+--------------------
+61        0.38701
+30        0.13074
+9         0.06291
+88        0.06291
+48        0.05151
+82        0.04542
+70        0.04355
+89        0.04129
+31        0.03647
+52        0.02743
+```
