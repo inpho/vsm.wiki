@@ -61,7 +61,7 @@ Topic     Cosine
 51        0.09974
 73        0.09409
 ```
-Let's see the top 6 topics from this list. To do so we use `k_indices`. Also, we use `print_len` argument to modify the number of words printed for each topic.
+Let's see the top 6 topics from this list. To do so we use `k_indices`. Also, we can modify the number of words printed for each topic with `print_len`.
 ```
 $ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 ```
