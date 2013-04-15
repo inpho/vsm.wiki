@@ -128,24 +128,40 @@ For a description of each algorithm see e.g. [here](http://scikit-learn.org/stab
 Here we use k-means to illustrate topic clusters in our LDA model. 
 k-means algorithm requires cluster number to be fixed. We choose 10 clusters. 
 ```
-$ v.cluster_topics(method='k-means', n_clusters=10)
+$ clstr = v.cluster_topics(method='k-means', n_clusters=10)
 Initialization complete
 Iteration 0, inertia 149.883810088
 Iteration 1, inertia 84.901591324
 Iteration 2, inertia 84.7033890556
 Iteration 3, inertia 84.4245218161
 Converged to similar centers at iteration 3
-
-[[2, 11, 16, 18, 21, 67, 72, 73, 79, 80, 97],
- [15, 17, 20, 24, 29, 30, 35, 38, 41, 43, 45, 56, 58, 65, 74, 78, 85, 87, 96, 99],
- [13, 28, 36, 51, 59, 75, 92, 93],
- [1, 6, 9, 31, 47, 48, 52, 70, 82, 88, 91],
+```
+`clstr` now contains a list of clusters:
+```
+$ clstr
+[[19, 23, 31, 69, 83],
+ [4, 7, 10, 13, 18, 27, 34, 35, 50, 53, 57, 59, 61, 86, 98],
+ [1, 6, 9, 40, 47, 48, 52, 70, 82, 88, 91],
+ [2, 21, 28, 51, 72, 75, 79, 93],
+ [15, 24, 30, 45, 58, 65, 81, 85, 87],
  [5, 12, 42, 46, 55, 64, 84, 90],
- [3, 23, 37, 54, 68],
- [4, 7, 10, 22, 25, 27, 33, 34, 40, 50, 53, 57, 61, 63, 76, 86, 89, 98],
- [19, 69, 83],
- [0, 14, 26, 39, 60, 62, 66, 77, 81, 94, 95],
- [8, 32, 44, 49, 71]]
+ [11, 16, 17, 20, 29, 33, 38, 41, 43, 44, 56, 63, 66, 67, 74, 77, 78, 96],
+ [8, 32, 36, 49, 73, 76, 80, 92, 97, 99],
+ [0, 14, 25, 26, 39, 62, 89, 94, 95],
+ [3, 22, 37, 54, 60, 68, 71]]
 ```
 
+One can look at each cluster by using `topics` function:
+```
+$ v.topics(k_indices=cls[0])
+```
+<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Topics Sorted by Index</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">23</td><td> possible, worlds, world, modal, true, object, w, actual, objects, kripke                                                                                            </td></tr><tr><td style="padding-left:0.75em;">31</td><td> world, one, reality, within, experience, process, human, time, self, individual                                                                                        </td></tr><tr><td style="padding-left:0.75em;">69</td><td> god, theism, hartshorne, evil, world, universe, existence, chisholm, whitehead, process                                                                                           </td></tr><tr><td style="padding-left:0.75em;">83</td><td> descartes, god, leibniz, spinoza, substance, ideas, mind, malebranche, nature, substances                                                                                        </td></tr></table>
 
+Which looks like a mixture of theological/modern philosophy and possible world semantics.
+As another example, let's look at cluster 5: 
+```
+$ v.topics(k_indices=cls[5])
+```
+<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Topics Sorted by Index</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">5</td><td> x, y, f, 0, set, n, algebra, b, c, function                                                                                          </td></tr><tr><td style="padding-left:0.75em;">12</td><td> x, set, theory, sets, y, frege, type, ph, f, axiom                                                                                             </td></tr><tr><td style="padding-left:0.75em;">42</td><td> mathematics, mathematical, proof, godel, numbers, hilbert, logic, brouwer, intuitionistic, arithmetic                                                                                        </td></tr><tr><td style="padding-left:0.75em;">46</td><td> logic, logical, reasoning, formal, calculus, rules, inference, default, ai, form                                                                                              </td></tr><tr><td style="padding-left:0.75em;">55</td><td> p, 1, b, 2, 3, see, 4, two, following, section                                                                                           </td></tr><tr><td style="padding-left:0.75em;">64</td><td> probability, evidence, e, h, probabilities, hypothesis, hypotheses, inductive, induction, p                                                                                                 </td></tr><tr><td style="padding-left:0.75em;">84</td><td> logic, ph, m, b, l, g, formula, formulas, logics, semantics                                                                                         </td></tr><tr><td style="padding-left:0.75em;">90</td><td> b, p, belief, lewis, conditional, set, conditionals, k, w, probability                                                                                       </td></tr></table>
+
+which forms a more coherent cluster relating to logics / formal epistemology.
