@@ -128,7 +128,7 @@ For a description of each algorithm see e.g. [here](http://scikit-learn.org/stab
 Here we use k-means to illustrate topic clusters in our LDA model. 
 k-means algorithm requires cluster number to be fixed. We choose 10 clusters. 
 ```
-$ clstr = v.cluster_topics(method='k-means', n_clusters=10)
+$ cls = v.cluster_topics(method='k-means', n_clusters=10)
 Initialization complete
 Iteration 0, inertia 149.883810088
 Iteration 1, inertia 84.901591324
@@ -136,9 +136,9 @@ Iteration 2, inertia 84.7033890556
 Iteration 3, inertia 84.4245218161
 Converged to similar centers at iteration 3
 ```
-`clstr` now contains a list of clusters:
+`cls` now contains a list of clusters:
 ```
-$ clstr
+$ cls
 [[19, 23, 31, 69, 83],
  [4, 7, 10, 13, 18, 27, 34, 35, 50, 53, 57, 59, 61, 86, 98],
  [1, 6, 9, 40, 47, 48, 52, 70, 82, 88, 91],
