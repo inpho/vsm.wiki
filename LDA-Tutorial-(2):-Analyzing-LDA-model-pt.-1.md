@@ -26,11 +26,13 @@ $ v.logp_plot()
 
 The chain seems to be roughly converged. 
 
-To see the topics, type
+# Topic viewing
+
+To see all topics in the model, type
 ```
 $ print v.topics()
 ```
-This gives a list of all topics, each of which is a list of words and corresponding probabilities. In an ip notebook, simply executing `v.topics()` gives a nice html table:
+This gives a list of all topics, each of which is a list of words and corresponding probabilities. In an ip notebook, `v.topics()` gives a nice html table:
 
 <table><tr><th style="text-align: center; background: #A9D0F5;		fontsize: 14px;" colspan="6"> Topics Sorted by Index </th></tr><tr><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 0</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 1</th><th style="text-align: center; background: #CEE3F6;"		 colspan="2">Topic 2</th></tr><tr><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th><th style="text-align: center; background: #EFF2FB;">				Word</th><th style="text-align: center; background: #EFF2FB;">				Prob</th></tr><tr><td>medieval</td><td>0.01971</td><td>one</td><td>0.04451</td><td>motion</td><td>0.04242</td></tr><tr><td>abelard</td><td>0.01298</td><td>see</td><td>0.01712</td><td>newton</td><td>0.02785</td></tr><tr><td>william</td><td>0.01152</td><td>example</td><td>0.01708</td><td>space</td><td>0.01944</td></tr><tr><td>socrates</td><td>0.01084</td><td>may</td><td>0.01640</td><td>bodies</td><td>0.01890</td></tr><tr><td>john</td><td>0.01016</td><td>way</td><td>0.01537</td><td>force</td><td>0.01337</td></tr><tr><td>ockham</td><td>0.00981</td><td>might</td><td>0.01476</td><td>body</td><td>0.01236</td></tr><tr><td>de</td><td>0.00954</td><td>many</td><td>0.01405</td><td>matter</td><td>0.01198</td></tr><tr><td>bacon</td><td>0.00952</td><td>different</td><td>0.01374</td><td>atoms</td><td>0.01132</td></tr><tr><td>boethius</td><td>0.00908</td><td>kind</td><td>0.01362</td><td>leibniz</td><td>0.00939</td></tr><tr><td>century</td><td>0.00892</td><td>things</td><td>0.01315</td><td>forces</td><td>0.00937</td></tr></table>
 
@@ -42,7 +44,10 @@ $ print v.topics(k_indices=[2,6,13])
 which lists just three topics, 2, 6 and 13.
 
 
-It seems topic 2 is related to the modern physics. Suppose we are interested in similar topics. To see similarities between topics, we use `sim_top_top`
+
+# Find similar topics
+
+It seems topic 2 is related to the modern physics. Are there other topics similar to it? To see similarities between topics, we use `sim_top_top`
 ```
 $ print v.sim_top_top([2])
 --------------------
@@ -61,7 +66,7 @@ Topic     Cosine
 51        0.09974
 73        0.09409
 ```
-Let's see the top 6 topics from this list. To do so we use `k_indices`. Also, we can modify the number of words printed for each topic with `print_len`.
+Let's see the top 6 topics from this list using `k_indices` in `topics` method. Also, we can modify the number of words printed for each topic with `print_len`.
 ```
 $ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 ```
@@ -70,7 +75,9 @@ $ v.topics(k_indices=[2, 89, 79, 93, 21, 83], print_len=5)
 Hence the topics related to the general/contemporary physics and the modern philosophy are judged as 'similar' to topic 2.
 
 
-In LDA, each document in the corpus is assigned with a probability distribution over topics, which characterizes the content of the document. Suppose we are interested in the topics dealt with in the SEP article on [Descartes](http://plato.stanford.edu/entries/descartes/). For this we use `doc_topics`:
+# Explore topics by document
+
+In LDA, each document in the corpus is assigned with a probability distribution over topics, which characterizes the content of the document. Suppose we are interested in the SEP article on [Descartes](http://plato.stanford.edu/entries/descartes/), and ask which topics are discussed in it. For this we use `doc_topics`:
 ```
 $ print v.doc_topics('descartes.txt')
 -----------------------
@@ -89,3 +96,22 @@ Topic     Prob
 48        0.04071
 52        0.03239
 ```
+
+Let's look at the top five topics
+```
+$ v.topics(k_indices=[83, 89, 82, 9, 2])
+```
+<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Topics Sorted by Index</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">83</td><td> descartes, god, leibniz, spinoza, substance, ideas, mind, malebranche, nature, substances                                                                                        </td></tr><tr><td style="padding-left:0.75em;">89</td><td> soul, knowledge, human, body, natural, nature, matter, things, mind, material                                                                                          </td></tr><tr><td style="padding-left:0.75em;">82</td><td> work, published, first, time, new, one, years, also, could, book                                                                                              </td></tr><tr><td style="padding-left:0.75em;">9</td><td> would, even, whether, could, two, however, since, rather, another, also                                                                                              </td></tr><tr><td style="padding-left:0.75em;">2</td><td> motion, newton, space, bodies, force, body, matter, atoms, leibniz, forces                                                                                            </td></tr></table>
+
+
+
+# Explore topics by words
+
+One can also ask which topics are most relevant to a given word. 
+This gives the contexts in which a particular word is used in the corpus. 
+Take for example the word "anthropomorphism" and see which topics are related to this word. 
+
+<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Sorted by Word Similarity</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">76</td><td> behavior, psychology, cognitive, mental, human, mind, psychological, attention, imagery, animals                                                                                           </td></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">31</td><td> world, one, reality, within, experience, process, human, time, self, individual                                                                                        </td></tr></table>
+
+
+
