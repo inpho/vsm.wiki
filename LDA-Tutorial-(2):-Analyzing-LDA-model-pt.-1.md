@@ -26,7 +26,7 @@ $ v.logp_plot()
 
 The chain seems to be roughly converged. 
 
-# Topic viewing
+# View topics
 
 To see all topics in the model, type
 ```
@@ -117,4 +117,35 @@ Topic 76 looks phycology, whereas topic 19 is about theology.
 So we see that "anthropomorphism" is discussed at least in these two contexts. 
 This makes sense, for in phycology it is often discussed whether one can legitimately project human abilities to animals, whereas in theology the anthropomorphism has been a traditional contention in the god-human relationship.
  
- 
+
+
+# Cluster topics
+When there are lot of topics, one may have a group of related topics. 
+In such cases, it is useful to see clusters of topics. 
+Our LDA viewer supports k-means, spectral clustering and affinity propagation as clustering algorithms. 
+For a description of each algorithm see e.g. [here](http://scikit-learn.org/stable/modules/clustering.html).
+
+Here we use k-means to illustrate topic clusters in our LDA model. 
+k-means algorithm requires cluster number to be fixed. We choose 10 clusters. 
+```
+$ v.cluster_topics(method='k-means', n_clusters=10)
+Initialization complete
+Iteration 0, inertia 149.883810088
+Iteration 1, inertia 84.901591324
+Iteration 2, inertia 84.7033890556
+Iteration 3, inertia 84.4245218161
+Converged to similar centers at iteration 3
+
+[[2, 11, 16, 18, 21, 67, 72, 73, 79, 80, 97],
+ [15, 17, 20, 24, 29, 30, 35, 38, 41, 43, 45, 56, 58, 65, 74, 78, 85, 87, 96, 99],
+ [13, 28, 36, 51, 59, 75, 92, 93],
+ [1, 6, 9, 31, 47, 48, 52, 70, 82, 88, 91],
+ [5, 12, 42, 46, 55, 64, 84, 90],
+ [3, 23, 37, 54, 68],
+ [4, 7, 10, 22, 25, 27, 33, 34, 40, 50, 53, 57, 61, 63, 76, 86, 89, 98],
+ [19, 69, 83],
+ [0, 14, 26, 39, 60, 62, 66, 77, 81, 94, 95],
+ [8, 32, 44, 49, 71]]
+```
+
+
