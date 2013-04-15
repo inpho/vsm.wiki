@@ -113,4 +113,8 @@ Take for example the word "anthropomorphism" and see which topics are related to
 
 <table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Sorted by Word Similarity</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">76</td><td> behavior, psychology, cognitive, mental, human, mind, psychological, attention, imagery, animals                                                                                           </td></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">31</td><td> world, one, reality, within, experience, process, human, time, self, individual                                                                                        </td></tr></table>
 
-
+Topic 76 looks phycology, whereas topic 19 is about theology. 
+So we see that "anthropomorphism" is discussed at least in these two contexts. 
+This makes sense, for in phycology it is often discussed whether one can legitimately project human abilities to animals, whereas in theology the anthropomorphism has been a traditional contention in the god-human relationship.
+ 
+ 
