@@ -88,6 +88,18 @@ $ v.topics(k_indices=[2, 89, 79, 93, 21, 83])
 
 Hence the topics related to the general/contemporary physics and the modern philosophy are judged as 'similar' to topic 2.
 
+We can also look at the similarities between each pair from a given set of topics by using `simmat_topics`. 
+This will return a numpy array containing the similarity matrix for a given topics 
+```
+$ v.simmat_topics(k_indices=[2, 89, 79, 93, 21, 83])
+
+IndexedSymmArray([[ 1.        ,  0.20469593,  0.2008326 ,  0.19487031,  0.17824172, 0.16437827],
+                  [ 0.20469593,  1.        ,  0.05569496,  0.08155678,  0.07375815, 0.17739257],
+                  [ 0.2008326 ,  0.05569496,  1.        ,  0.15310955,  0.19200546, 0.05160133],
+                  [ 0.19487031,  0.08155678,  0.15310955,  1.        ,  0.30703874, 0.05445239],
+                  [ 0.17824172,  0.07375815,  0.19200546,  0.30703874,  1.        , 0.04247789],
+                  [ 0.16437827,  0.17739257,  0.05160133,  0.05445239,  0.04247789, 1.        ]])
+```
 
 # Explore topics by document
 
