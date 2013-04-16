@@ -124,9 +124,15 @@ In this list we recognize the terms related to the modern philosophy (topic 83),
 
 One can also ask which topics are most relevant to a given word. 
 This gives the contexts in which a particular word is used in the corpus. 
-Take for example the word "anthropomorphism" and see which topics are related to this word. 
+Let's take the word "anthropomorphism" for example and see which topics are related to this word.
+To this we use `sim_word_top`: 
+```
+$ v.sim_word_top('anthropomorphism')
+```
 
-<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Sorted by Word Similarity</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">76</td><td> behavior, psychology, cognitive, mental, human, mind, psychological, attention, imagery, animals                                                                                           </td></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">31</td><td> world, one, reality, within, experience, process, human, time, self, individual                                                                                        </td></tr></table>
+<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Sorted by Word Similarity</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">76</td><td> behavior, psychology, cognitive, mental, human, mind, psychological, attention, imagery, animals                                                                                           </td></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">31</td><td> world, one, reality, within, experience, process, human, time, self, individual                                                                                        
+</td></tr><tr><td style="padding-left:0.75em;">...</td><td> .........                                                                                        
+</td></tr></table>
 
 Topic 76 looks phycology, whereas topic 19 is about theology. 
 So we see that "anthropomorphism" is discussed at least in these two contexts. 
