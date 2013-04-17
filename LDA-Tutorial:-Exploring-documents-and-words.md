@@ -45,21 +45,27 @@ $ v.sim_doc_doc('descartes.txt')
 ```
 <table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan		        ="2">Documents: </th></tr><tr><th style="text-align: center; background: #EFF2FB; ">Document			</th><th style="text-align: center; background: #EFF2FB; ">Cosine			</th></tr><tr><td>descartes.txt                               </td><td>1.00000   </td></tr><tr><td>desgabets.txt                               </td><td>0.93482   </td></tr><tr><td>henricus-regius.txt                         </td><td>0.90705   </td></tr><tr><td>legrand.txt                                 </td><td>0.90498   </td></tr><tr><td>margaret-cavendish.txt                      </td><td>0.84320   </td></tr><tr><td>leibniz.txt                                 </td><td>0.83812   </td></tr><tr><td>malebranche.txt                             </td><td>0.83744   </td></tr><tr><td>cordemoy.txt                                </td><td>0.82133   </td></tr><tr><td>john-norris.txt                             </td><td>0.79888   </td></tr><tr><td>spinoza-physics.txt                         </td><td>0.79842   </td></tr></table>
 
-These are documents that are related to Descartes.
-But sometimes we are not interested in the overall similarity, but in documents similar to Descartes _with respect to some aspects_. 
-For example, we may want to find those articles in the SEP that are similar to Descartes with respect to their treatment of the classical physics.
-This amounts to calculating similarity within particular dimensions of the K real space. 
-`sim_doc_doc` allows this with `k_indices` argument:
+As with topics, one can obtain pairwise similarities for a set of documents in the form of similarity matrix. 
+As an example, the similarity matrix for the above five documents can be obtained by:
 ```
-$ v.sim_doc_doc('descartes.txt',k_indices=[2])
+$ docs, prob = zip(*v.sim_doc_doc('descartes.txt')[:5])
+
+$ docs
+('descartes.txt',
+ 'desgabets.txt',
+ 'henricus-regius.txt',
+ 'legrand.txt',
+ 'margaret-cavendish.txt')
+
+$ v.simmat_docs(docs)
+IndexedSymmArray([[ 1.        ,  0.93481742,  0.90705438,  0.90498041,  0.84319661],
+                  [ 0.93481742,  1.        ,  0.8757895 ,  0.91618604,  0.8773178 ],
+                  [ 0.90705438,  0.8757895 ,  1.        ,  0.92957827,  0.74286053],
+                  [ 0.90498041,  0.91618604,  0.92957827,  1.        ,  0.69783225],
+                  [ 0.84319661,  0.8773178 ,  0.74286053,  0.69783225,  1.        ]])
 ```
-<table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan		        ="2">Documents: </th></tr><tr><th style="text-align: center; background: #EFF2FB; ">Document			</th><th style="text-align: center; background: #EFF2FB; ">Cosine			</th></tr><tr><td>newton-principia.txt                        </td><td>0.92416   </td></tr><tr><td>newton-stm.txt                              </td><td>0.91340   </td></tr><tr><td>descartes-physics.txt                       </td><td>0.89946   </td></tr><tr><td>leibniz-physics.txt                         </td><td>0.87209   </td></tr><tr><td>atomism-modern.txt                          </td><td>0.85466   </td></tr><tr><td>newton-philosophy.txt                       </td><td>0.84752   </td></tr><tr><td>galileo.txt                                 </td><td>0.82841   </td></tr><tr><td>spacetime-theories.txt                      </td><td>0.81533   </td></tr><tr><td>copernicus.txt                              </td><td>0.76159   </td></tr><tr><td>gassendi.txt                                </td><td>0.70505   </td></tr></table>
 
 
-
-sim_doc_doc
-
-simmat_docs
 
 # Exploring words
 
