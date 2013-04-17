@@ -84,5 +84,3 @@ $ v.topics(k_indices=[19, 76, 91])
 ```
 <table style="margin: 0"><tr><th style="text-align: center; background: #CEE3F6" colspan			="11">Topics Sorted by Index</th></tr><tr><th style="text-align: center; background: #EFF2FB;" 					>Topic</th><th style="text-align: center; background: #EFF2FB;" 					>Words</th></tr><tr><td style="padding-left:0.75em;">19</td><td> god, divine, world, human, religion, theological, power, christian, creation, nature                                                                                            </td></tr><tr><td style="padding-left:0.75em;">76</td><td> behavior, psychology, cognitive, mental, human, mind, psychological, attention, imagery, animals                                                                                           </td></tr><tr><td style="padding-left:0.75em;">91</td><td> one, two, system, set, case, first, given, way, also, example                                                                                           </td></tr></table>
 
-
-sim_word_word
