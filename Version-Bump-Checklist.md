@@ -11,7 +11,7 @@ Finally, upload the package
 - [ ] Upload wheels (for rc and beta only) (use `wheel convert` and `twine upload`):
     - [ ] Linux 32-bit
     - [ ] Linux 64-bit
-    - [ ] Windows 32-bit
+    - [ ] Windows 32-bit (use 32-bit version of python to build, Anaconda is 64-bit)
     - [ ] Windows 64-bit
     - [ ] Max OS X 64-bit
 - [ ] Upload eggs (for rc only):
