@@ -8,7 +8,7 @@ Before announcing a final release, the following checklist should be completed:
 Finally, upload the package
 - [ ] Run `register.py` script. Verify documentation at [PyPI vsm](http://github.com/inpho/vsm)
 - [ ] Upload sdist
-- [ ] Upload wheels (for rc and beta only):
+- [ ] Upload wheels (for rc and beta only) (use `wheel convert` and `twine upload`):
     - [ ] Linux 32-bit
     - [ ] Linux 64-bit
     - [ ] Windows 32-bit
